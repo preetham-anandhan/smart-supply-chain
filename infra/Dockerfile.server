@@ -1,0 +1,19 @@
+# Node.js Server Dockerfile
+FROM node:20-alpine
+
+WORKDIR /app
+
+# Copy shared dependencies
+COPY ../shared ./shared
+COPY ../data ./data
+
+# Install server dependencies
+COPY package.json ./
+RUN npm install --production
+
+# Copy server source
+COPY src ./src
+
+EXPOSE 5000
+
+CMD ["node", "src/app.js"]
